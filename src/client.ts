@@ -18,7 +18,8 @@ import type {
   WaitOptions,
 } from './types.js';
 
-export const VERSION = '0.1.0';
+declare const __TC_VERSION__: string | undefined;
+export const VERSION: string = typeof __TC_VERSION__ !== 'undefined' ? __TC_VERSION__ : '0.0.0';
 const DEFAULT_BASE_URL = 'https://www.tool-cloud.com';
 const MAX_RETRY_WAIT_MS = 30_000;
 
