@@ -1,6 +1,6 @@
 {
   "name": "@toolcloud/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official JavaScript/TypeScript client for the Tool Cloud API: 160+ image, video, audio, vector and text tools.",
   "license": "MIT",
   "author": "Tool Cloud <support@tool-cloud.com>",

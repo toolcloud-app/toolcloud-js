@@ -1,19 +1,31 @@
-# @toolcloud/sdk
+<p align="center">
+  <img src="https://raw.githubusercontent.com/toolcloud-app/toolcloud-js/main/.github/logo.png" alt="Tool Cloud" width="96" height="96">
+</p>
 
-The official JavaScript/TypeScript client for the [Tool Cloud API](https://www.tool-cloud.com/docs/). It runs 160+ image, video, audio, vector and text tools in the cloud.
+<h1 align="center">Tool Cloud for JavaScript</h1>
 
-- Has zero dependencies. Works in Node 18+, browsers, Deno, Bun and edge runtimes, and ships ESM and CommonJS builds with types.
-- Uploads, polling, downloads, retries and typed errors are handled for you.
+<p align="center">Convert, compress and edit images, video, audio, vector and text files with one API call.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@toolcloud/sdk"><img src="https://img.shields.io/npm/v/@toolcloud/sdk?color=2f7dc4" alt="npm version"></a>
+  <a href="https://github.com/toolcloud-app/toolcloud-js/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f7dc4" alt="MIT license"></a>
+</p>
+
+## Install
 
 ```bash
 npm install @toolcloud/sdk
 ```
 
-Source: [github.com/toolcloud-app/toolcloud-js](https://github.com/toolcloud-app/toolcloud-js).
+Works in Node 18+, browsers, Deno and Bun. Ships ESM, CommonJS and TypeScript types.
 
-To let an AI assistant use Tool Cloud, you don't need this package. Use the [MCP server](https://github.com/toolcloud-app/toolcloud-mcp) (`uvx toolcloud-mcp`) or the hosted one (see the end of this README).
+Create an API key under **Settings → API keys** on [tool-cloud.com](https://www.tool-cloud.com/settings/), then set it:
 
-## Quick start (Node)
+```bash
+export TOOLCLOUD_API_KEY=your_api_key
+```
+
+## Quick start
 
 ```ts
 import { ToolCloud } from '@toolcloud/sdk';
@@ -25,92 +37,61 @@ const result = await tc.run('resize', {
   file: await fromPath('photo.jpg'),
   params: { width: 800, height: 600 },
 });
-await saveResult(result, 'out/'); // → out/<result filename>
+await saveResult(result, 'out/');
 ```
 
-Create an API key under **Settings → API keys** on [tool-cloud.com](https://www.tool-cloud.com/settings/). Keep it server-side, and never ship it in browser code that other people can read.
+## Usage
 
-## Inputs
-
-Each tool's `input` field (from `tc.tools.get(name)`) tells you what it takes:
-
-| `input` | Pass |
-|---|---|
-| `file` | `file`: a `Blob`/`File`/`Uint8Array`/`ArrayBuffer`, `{ data, filename }`, or `fileUrl` |
-| `files` | `files: [...]` (2+), or `fileUrls` |
-| `text` | `text: '...'` (or a text `file`) |
-| `none` | only `params` |
+Run any of the 160+ tools by name. Pass a file, several files, a file URL or text, depending on the tool.
 
 ```ts
-await tc.run('count_words', { text: 'Hello world' });                         // result.text holds the output
+await tc.run('count_words', { text: 'Hello world' });
 await tc.run('png_to_webp_converter', { fileUrl: 'https://example.com/a.png' });
 await tc.run('images_to_pdf', { files: [await fromPath('1.jpg'), await fromPath('2.jpg')] });
-await tc.run('watermark', { file, extraFiles: { watermark_file: logo }, params: { watermark_type: 'image' } });
 await tc.run('qr_generator', { params: { url: 'https://www.tool-cloud.com' } });
 ```
 
-## Results
-
-```ts
-result.filename; result.mimeType; result.fileSize; result.downloadUrl; result.expiresAt;
-result.text;                 // inline output for text/JSON results (≤ 1 MB), else null
-await result.blob();         // or result.arrayBuffer()
-```
-
-Outputs are kept for 7 days.
-
-## Finding tools
+Find tools and check your balance:
 
 ```ts
 const tools = await tc.tools.list({ category: 'image', query: 'resize' });
 const tool = await tc.tools.get('resize');
-tool.cost;        // credits per run
-tool.parameters;  // JSON Schema for params
+tool.cost;       // credits per run
+tool.parameters; // JSON Schema for params
 ```
 
-## Submitting without waiting
+Results have `filename`, `mimeType`, `fileSize`, `downloadUrl`, `text` (for text output), `blob()` and `arrayBuffer()`. Outputs are kept for 7 days.
+
+For long jobs, submit and wait separately:
 
 ```ts
 const task = await tc.submit('compress_video', { file });
-// ...later
 const done = await tc.tasks.wait(task.id, { timeoutMs: 600_000 });
 ```
 
-`tc.run` and `tc.tasks.wait` poll with backoff: 1 s at first, growing ×1.5 up to 5 s. The default timeout is 5 minutes. Polling doesn't count toward your rate limit. Every method accepts an `AbortSignal`.
+### Errors
 
-## Errors
+All errors extend `ToolCloudError`.
 
-| Error | When |
+| Error | Meaning |
 |---|---|
-| `AuthError` | 401: missing/invalid API key |
-| `InsufficientCreditsError` | 402: not enough credits (nothing charged) |
-| `ValidationError` | 400/413: bad params, missing input, file too large |
-| `NotFoundError` | 404: unknown tool or task |
-| `RateLimitError` | 429: has `retryAfter` (seconds) |
-| `ServerError` | 5xx |
-| `ToolError` | the job failed; has `.task` |
-| `TaskTimeoutError` | the job didn't finish in time; has `.task` so you can keep polling |
+| `AuthError` | Missing or invalid API key |
+| `InsufficientCreditsError` | Not enough credits |
+| `ValidationError` | Invalid parameters or input |
+| `NotFoundError` | Unknown tool or task |
+| `RateLimitError` | Too many requests |
+| `ToolError` | The job failed |
+| `TaskTimeoutError` | The job didn't finish in time |
+| `ServerError` | Something went wrong on our side |
 
-All of them extend `ToolCloudError`, which has `status`, `errorCode` and `body`.
+## Links
 
-GET requests are retried on 429, 502/503/504 and network errors. POSTs are only retried on 429, because a job may already have been accepted and billed.
-
-## Options
-
-```ts
-new ToolCloud({
-  apiKey: '...',                          // default: TOOLCLOUD_API_KEY
-  baseUrl: 'https://www.tool-cloud.com',  // default: TOOLCLOUD_BASE_URL or this
-  timeoutMs: 60_000,                      // per request
-  maxRetries: 2,
-  fetch: customFetch,
-});
-```
-
-## Using an AI assistant instead?
-
-Tool Cloud is also a hosted MCP server at `https://mcp.tool-cloud.com`. See the [docs](https://www.tool-cloud.com/docs/#mcp).
+- [Documentation](https://www.tool-cloud.com/docs/)
+- [Website](https://www.tool-cloud.com)
+- [MCP server for AI assistants](https://github.com/toolcloud-app/toolcloud-mcp)
+- [Python SDK](https://github.com/toolcloud-app/toolcloud-python)
+- Support: [support@tool-cloud.com](mailto:support@tool-cloud.com)
 
 ## License
 
-MIT
+[MIT](https://github.com/toolcloud-app/toolcloud-js/blob/main/LICENSE)
