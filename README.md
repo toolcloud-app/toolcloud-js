@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@toolcloud/sdk"><img src="https://img.shields.io/npm/v/@toolcloud/sdk?color=2f7dc4" alt="npm version"></a>
   <a href="https://github.com/toolcloud-app/toolcloud-js/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f7dc4" alt="MIT license"></a>
+  <a href="https://www.npmjs.com/package/@toolcloud/sdk"><img src="https://img.shields.io/node/v/@toolcloud/sdk?color=2f7dc4" alt="Node version"></a>
 </p>
 
 ## Install
@@ -86,10 +87,13 @@ All errors extend `ToolCloudError`.
 
 ## Links
 
+- [npm: @toolcloud/sdk](https://www.npmjs.com/package/@toolcloud/sdk)
 - [Documentation](https://www.tool-cloud.com/docs/)
+- Python SDK and CLI: [PyPI: toolcloud](https://pypi.org/project/toolcloud/)
+- MCP server for AI assistants: [PyPI: toolcloud-mcp](https://pypi.org/project/toolcloud-mcp/)
+- [Hosted MCP server](https://mcp.tool-cloud.com): nothing to install
 - [Website](https://www.tool-cloud.com)
-- [MCP server for AI assistants](https://github.com/toolcloud-app/toolcloud-mcp)
-- [Python SDK](https://github.com/toolcloud-app/toolcloud-python)
+- [Changelog](https://github.com/toolcloud-app/toolcloud-js/blob/main/CHANGELOG.md) · [Source on GitHub](https://github.com/toolcloud-app/toolcloud-js) · [Report an issue](https://github.com/toolcloud-app/toolcloud-js/issues)
 - Support: [support@tool-cloud.com](mailto:support@tool-cloud.com)
 
 ## License

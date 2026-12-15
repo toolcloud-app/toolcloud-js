@@ -1,6 +1,6 @@
 {
   "name": "@toolcloud/sdk",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Official JavaScript/TypeScript client for the Tool Cloud API: 160+ image, video, audio, vector and text tools.",
   "license": "MIT",
   "author": "Tool Cloud <support@tool-cloud.com>",
@@ -17,11 +17,14 @@
   "keywords": [
     "tool-cloud",
     "file conversion",
+    "converter",
     "image",
     "video",
     "audio",
+    "pdf",
     "api",
-    "sdk"
+    "sdk",
+    "typescript"
   ],
   "engines": {
     "node": ">=18"
