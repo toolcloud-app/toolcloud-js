@@ -1,0 +1,77 @@
+{
+  "name": "@toolcloud/sdk",
+  "version": "0.1.0",
+  "description": "Official JavaScript/TypeScript client for the Tool Cloud API: 160+ image, video, audio, vector and text tools.",
+  "license": "MIT",
+  "author": "Tool Cloud <support@tool-cloud.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toolcloud-app/toolcloud-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/toolcloud-app/toolcloud-js/issues",
+    "email": "support@tool-cloud.com"
+  },
+  "type": "module",
+  "homepage": "https://www.tool-cloud.com/docs/",
+  "keywords": [
+    "tool-cloud",
+    "file conversion",
+    "image",
+    "video",
+    "audio",
+    "api",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
